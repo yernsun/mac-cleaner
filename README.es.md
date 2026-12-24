@@ -39,7 +39,7 @@ TidyMeter funciona en modo de solo lectura. No mueve ni elimina archivos, no vac
 2. Si quieres verificar el ZIP antes de descomprimirlo, descarga [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) de la [página de la misma versión](https://github.com/yernsun/mac-cleaner/releases/latest). Guarda ambos archivos en la misma carpeta y ejecuta allí `shasum -a 256 -c SHA256SUMS`.
 3. Descomprime el archivo y mueve `TidyMeter Mac Cleaner.app` a la carpeta Aplicaciones.
 
-La aplicación tiene una firma ad hoc y no ha pasado por el proceso de notarización de Apple. Es posible que macOS bloquee la copia descargada. También puedes compilarla en tu Mac a partir del código fuente.
+La versión `v1.2.0` y las compilaciones locales con la configuración predeterminada tienen una firma ad hoc y no cuentan con la notarización de Apple. Es posible que macOS bloquee la copia descargada. Una vez configurado el proceso, las próximas versiones se firmarán con Developer ID y se enviarán a Apple para su notarización antes de publicarse. Consulta las [notas de cada versión](https://github.com/yernsun/mac-cleaner/releases) para confirmar si Apple la ha notarizado. También puedes compilar la app en tu Mac a partir del código fuente.
 
 ### Compilar desde el código fuente
 
@@ -55,7 +55,7 @@ open "dist/TidyMeter Mac Cleaner.app"
 
 El [flujo de trabajo de GitHub Actions](.github/workflows/build.yml) compila la aplicación para ambas arquitecturas al enviar cambios al repositorio, al abrir o actualizar una solicitud de incorporación de cambios dirigida a `main` y en las ejecuciones manuales. Antes de subir el ZIP, lo descomprime, verifica la firma de la app y ejecuta las pruebas.
 
-Al enviar una etiqueta con el formato `vX.Y.Z` cuyo número de versión coincida con el de [Info.plist](Resources/Info.plist), el flujo compila la app y ejecuta las pruebas automáticamente. Si las pruebas se superan, publica la versión en GitHub Releases.
+Para automatizar la publicación, primero debes configurar las credenciales de Apple siguiendo la [guía para responsables del proyecto](docs/NOTARIZATION.md). Al enviar una etiqueta con el formato `vX.Y.Z` cuyo número de versión coincida con el de [Info.plist](Resources/Info.plist), el flujo compila la app, ejecuta las pruebas y publica la versión en GitHub Releases. Si falla la firma o la notarización, el flujo detiene la publicación de esa etiqueta.
 
 ## Cómo liberar espacio en disco en un Mac
 

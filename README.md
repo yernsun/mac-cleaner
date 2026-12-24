@@ -39,7 +39,7 @@ TidyMeter is read-only. It never moves files, deletes them, empties the Trash, o
 2. To verify the ZIP, save [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) from the same release alongside it and run `shasum -a 256 -c SHA256SUMS` in that folder.
 3. Unzip the archive and move `TidyMeter Mac Cleaner.app` to Applications.
 
-The build uses an ad hoc signature and has not been notarized by Apple. macOS may block a downloaded copy. You can also build the app locally from source.
+`v1.2.0` and default local builds are ad hoc signed and have not been notarized by Apple. macOS may block these builds. For later versions, check the [release notes](https://github.com/yernsun/mac-cleaner/releases) for Developer ID signing and notarization status.
 
 ### Build from source
 
@@ -136,7 +136,7 @@ TidyMeter is written in Swift and SwiftUI. Translations and localized permission
 
 ### Publishing a release
 
-Update `CFBundleShortVersionString` in [Info.plist](Resources/Info.plist), increment `CFBundleVersion`, then commit and push the change. Tag that commit with the matching `vX.Y.Z` version. Use the tag message for the release notes.
+First [configure Apple signing and notarization](docs/NOTARIZATION.md). Update `CFBundleShortVersionString` in [Info.plist](Resources/Info.plist), increment `CFBundleVersion`, then commit and push the change. Tag that commit with the matching `vX.Y.Z` version. Use the tag message for the release notes.
 
 ```bash
 tag="v$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
@@ -144,4 +144,4 @@ git tag -a "$tag"
 git push origin "refs/tags/$tag"
 ```
 
-GitHub Actions checks the version in the packaged app, runs the tests and publishes the verified Universal 2 ZIP and `SHA256SUMS` to GitHub Releases. Branch builds and pull requests never publish a release.
+GitHub Actions verifies the version, runs tests, signs the app with Developer ID and submits it to Apple. After acceptance, it staples the ticket, checks the final ZIP with Gatekeeper and publishes it with `SHA256SUMS`. Missing credentials or a failed check stop publication. Branch builds and pull requests never publish a release.

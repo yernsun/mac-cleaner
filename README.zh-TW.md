@@ -34,7 +34,7 @@
 2. 若要驗證壓縮檔，請從[同一版本的發行頁面](https://github.com/yernsun/mac-cleaner/releases/latest)下載 [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS)，將兩個檔案放在同一個資料夾，並在該資料夾中執行 `shasum -a 256 -c SHA256SUMS`。
 3. 解壓縮後，將 `TidyMeter Mac Cleaner.app` 拖入「應用程式」檔案夾。
 
-此版本採用臨時簽章（ad hoc），未經 Apple 公證。macOS 可能會阻止你開啟下載的 App。你也可以在自己的 Mac 上從原始碼建置。
+`v1.2.0` 和使用預設設定在本機建置的版本均採用臨時簽章（ad hoc），未經 Apple 公證。macOS 可能會阻止你開啟下載的 App。維護者完成 Apple 憑證設定後，後續發行版本會使用 Developer ID 憑證簽署，並送交 Apple 公證。下載前請查看[該版本的發行說明](https://github.com/yernsun/mac-cleaner/releases)，確認是否已通過公證。你也可以在自己的 Mac 上從原始碼建置。
 
 ### 從原始碼建置
 
@@ -119,7 +119,7 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 ## 開發與建置
 
-TidyMeter 使用 Swift 和 SwiftUI 開發，翻譯與權限說明位於 [Resources](Resources)。[自動建置流程](.github/workflows/build.yml)會在推送程式碼、提出合併至 `main` 的 Pull Request 或手動觸發時執行。封裝後會解壓縮、驗證兩種架構的簽章並執行測試。推送與 `Resources/Info.plist` 版本號相符的 `vX.Y.Z` 標籤時，系統會自動建置、測試並發佈至 GitHub Releases。
+TidyMeter 使用 Swift 和 SwiftUI 開發，翻譯與權限說明位於 [Resources](Resources)。[自動建置流程](.github/workflows/build.yml)會在推送程式碼、提出合併至 `main` 的 Pull Request 或手動觸發時執行。封裝後會解壓縮、驗證兩種架構的簽章並執行測試。推送與 `Resources/Info.plist` 版本號相符的 `vX.Y.Z` 標籤時，系統會自動建置、測試並發佈至 GitHub Releases。維護者必須先[設定 Apple 簽署與公證憑證](docs/NOTARIZATION.md)，再推送標籤。若簽署或公證失敗，系統會停止發佈該標籤對應的版本。
 
 執行 `./Tools/screenshots.sh` 即可使用[虛構的範例資料](Tools/Preview.swift)和實際介面重新產生截圖。
 

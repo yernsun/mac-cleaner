@@ -39,7 +39,7 @@ TidyMeter greift nur lesend auf deine Dateien zu. Die App verschiebt und löscht
 2. Zur optionalen Prüfung vor dem Entpacken lade [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) von der [Release-Seite](https://github.com/yernsun/mac-cleaner/releases/latest) derselben Version in den Ordner mit der ZIP-Datei. Führe dort `shasum -a 256 -c SHA256SUMS` aus.
 3. Entpacke das Archiv und verschiebe `TidyMeter Mac Cleaner.app` in den Ordner „Programme“.
 
-Die App trägt eine Ad-hoc-Signatur und wurde von Apple nicht notarisiert. macOS kann den Start einer heruntergeladenen Kopie blockieren. Du kannst die App auch lokal aus dem Quellcode erstellen.
+Die Version `v1.2.0` und lokale Builds mit den Standardeinstellungen tragen eine Ad-hoc-Signatur und sind nicht von Apple notarisiert. macOS kann den Start einer heruntergeladenen Kopie blockieren. Nach der Einrichtung werden künftige Versionen mit einer Developer ID signiert und von Apple notarisiert. Ob eine bestimmte Version bereits notarisiert ist, steht in den jeweiligen [Versionshinweisen](https://github.com/yernsun/mac-cleaner/releases). Du kannst die App auch lokal aus dem Quellcode erstellen.
 
 ### App aus dem Quellcode erstellen
 
@@ -55,7 +55,7 @@ open "dist/TidyMeter Mac Cleaner.app"
 
 Der [GitHub-Actions-Workflow](.github/workflows/build.yml) erstellt die App für beide Prozessorarchitekturen. Er startet bei jedem Push, bei Pull Requests für `main` und bei manueller Ausführung. Vor dem Hochladen entpackt er das ZIP-Archiv, prüft die Signatur der App und führt die Tests aus.
 
-Wenn du ein Tag im Format `vX.Y.Z` pushst und die Versionsnummer mit der in [Info.plist](Resources/Info.plist) übereinstimmt, wird die App automatisch gebaut, getestet und bei erfolgreichen Tests als GitHub-Release veröffentlicht.
+Für die automatische Veröffentlichung musst du zuerst die Apple-Zugangsdaten gemäß der [Anleitung für Maintainer](docs/NOTARIZATION.md) einrichten. Wenn du ein Tag im Format `vX.Y.Z` pushst und die Versionsnummer mit der in [Info.plist](Resources/Info.plist) übereinstimmt, erstellt und testet der Workflow die App und veröffentlicht sie auf GitHub Releases. Schlägt die Signierung oder die Notarisierung fehl, bricht der Workflow die Veröffentlichung für dieses Tag ab.
 
 ## Speicherplatz auf dem Mac freigeben
 

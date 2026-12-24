@@ -39,7 +39,7 @@ TidyMeter は読み取り専用です。ファイルを移動・削除したり�
 2. 展開前にチェックサムを確認する場合は、[リリースページ](https://github.com/yernsun/mac-cleaner/releases/latest)から ZIP と同じバージョンの [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) をダウンロードします。両方のファイルを同じフォルダに保存し、そこで `shasum -a 256 -c SHA256SUMS` を実行します。
 3. ZIP を展開し、`TidyMeter Mac Cleaner.app` を「アプリケーション」フォルダに移動します。
 
-配布用のアプリにはアドホック署名を付けています。Apple の公証は受けていないため、ダウンロードしたアプリの起動が macOS によってブロックされる場合があります。ソースコードから手元の Mac でビルドすることもできます。
+`v1.2.0` と、デフォルト設定でローカルビルドしたアプリにはアドホック署名が付いており、Apple の公証は受けていません。ダウンロードしたアプリの起動が macOS によってブロックされる場合があります。必要な設定が完了した後のリリースでは、Developer ID で署名し、Apple の公証を受けてから公開します。各バージョンの公証状況は、該当する[リリースノート](https://github.com/yernsun/mac-cleaner/releases)で確認してください。ソースコードから手元の Mac でビルドすることもできます。
 
 ### ソースコードからビルドする
 
@@ -55,7 +55,7 @@ open "dist/TidyMeter Mac Cleaner.app"
 
 [GitHub Actions のワークフロー](.github/workflows/build.yml)は、プッシュ時、`main` 宛てのプルリクエスト作成・更新時、および手動実行時に、両方のアーキテクチャ向けにアプリをビルドします。ZIP を展開してアプリの署名を検証し、テストを実行してからアーカイブをアップロードします。
 
-[Info.plist](Resources/Info.plist) のバージョン番号と一致する `vX.Y.Z` 形式のタグをプッシュすると、ビルドとテストが自動で実行されます。テストに合格すると GitHub Releases に公開されます。
+自動公開を利用するには、まず[メンテナー向けの手順](docs/NOTARIZATION.md)に従って Apple の認証情報を設定してください。[Info.plist](Resources/Info.plist) のバージョン番号と一致する `vX.Y.Z` 形式のタグをプッシュすると、ビルド、テスト、GitHub Releases への公開が自動で実行されます。署名または公証に失敗した場合は、そのタグの公開を中止します。
 
 ## Mac の空き容量を増やすには
 

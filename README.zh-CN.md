@@ -34,7 +34,7 @@
 2. 如需校验，请把同一版本的 [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) 和 ZIP 保存到同一个文件夹，在该目录运行 `shasum -a 256 -c SHA256SUMS`。
 3. 解压得到 `TidyMeter Mac Cleaner.app`，将它拖入“应用程序”文件夹。
 
-构建产物使用临时签名（ad hoc），未经 Apple 公证。macOS 可能会阻止首次打开。你也可以在本机从源码构建。
+`v1.2.0` 和默认的本地构建使用临时签名（ad hoc），未经 Apple 公证，macOS 可能会阻止首次打开。后续版本的 Developer ID 签名和公证状态可在[版本说明](https://github.com/yernsun/mac-cleaner/releases)中查看。
 
 ### 从源码构建
 
@@ -125,7 +125,7 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 ### 发布新版本
 
-在 [Info.plist](Resources/Info.plist) 中更新版本号 `CFBundleShortVersionString`，递增构建号 `CFBundleVersion`，提交并推送改动。然后为该提交创建同版本的 `vX.Y.Z` 标签，在编辑器中填写发布说明并保存。
+首次发布前，请先[配置 Apple 签名和公证凭据](docs/NOTARIZATION.md)。在 [Info.plist](Resources/Info.plist) 中更新版本号 `CFBundleShortVersionString`，递增构建号 `CFBundleVersion`，提交并推送改动。然后为该提交创建同版本的 `vX.Y.Z` 标签，在编辑器中填写发布说明并保存。
 
 ```bash
 tag="v$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
@@ -133,7 +133,7 @@ git tag -a "$tag"
 git push origin "refs/tags/$tag"
 ```
 
-GitHub Actions 会核对压缩包内的应用版本，测试通过后自动将 Universal 2 安装包和 `SHA256SUMS` 发布到 GitHub Releases。普通分支推送和拉取请求均不会发布版本。
+GitHub Actions 会核对版本、执行测试、使用 Developer ID 签名并提交 Apple 公证。公证通过后，工作流会将票据附加到应用，重新打包并通过 Gatekeeper 验证，随后将 ZIP 和 `SHA256SUMS` 发布到 GitHub Releases。缺少凭据或任一检查失败时停止发布。普通分支推送和拉取请求均不会发布版本。
 
 ## 许可证
 

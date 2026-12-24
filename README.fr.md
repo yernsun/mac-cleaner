@@ -39,7 +39,7 @@ TidyMeter fonctionne en lecture seule. Il ne déplace ni ne supprime vos fichier
 2. Pour vérifier l’archive, téléchargez [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) depuis la [page de cette version](https://github.com/yernsun/mac-cleaner/releases/latest). Dans le dossier contenant les deux fichiers, exécutez `shasum -a 256 -c SHA256SUMS`.
 3. Décompressez l’archive et déplacez `TidyMeter Mac Cleaner.app` dans le dossier Applications.
 
-L’app porte une signature ad hoc et n’a pas été notariée par Apple. macOS peut bloquer l’ouverture de la copie téléchargée. Vous pouvez également compiler l’app sur votre Mac à partir du code source.
+La version `v1.2.0` et les versions compilées localement avec les réglages par défaut portent une signature ad hoc et ne sont pas notariées par Apple. macOS peut bloquer l’ouverture de la copie téléchargée. Une fois les identifiants Apple configurés, les prochaines versions publiées seront signées avec un certificat Developer ID et soumises à Apple pour notarisation. Consultez les [notes de version](https://github.com/yernsun/mac-cleaner/releases) pour vérifier si la version que vous téléchargez a été notariée. Vous pouvez également compiler l’app sur votre Mac à partir du code source.
 
 ### Compiler à partir du code source
 
@@ -53,7 +53,7 @@ cd mac-cleaner
 open "dist/TidyMeter Mac Cleaner.app"
 ```
 
-Le [workflow GitHub Actions](.github/workflows/build.yml) compile l’app pour les deux architectures à chaque envoi de code, lors des demandes d’intégration vers `main` et à la demande. Il décompresse le ZIP, vérifie la signature de l’app et exécute les tests. L’envoi d’une étiquette Git `vX.Y.Z` correspondant à la version indiquée dans `Resources/Info.plist` déclenche automatiquement la compilation, les tests puis la publication sur GitHub Releases.
+Le [workflow GitHub Actions](.github/workflows/build.yml) compile l’app pour les deux architectures à chaque envoi de code, lors des demandes d’intégration vers `main` et à la demande. Il décompresse le ZIP, vérifie la signature de l’app et exécute les tests. L’envoi d’une étiquette Git `vX.Y.Z` correspondant à la version indiquée dans `Resources/Info.plist` déclenche automatiquement la compilation, les tests puis la publication sur GitHub Releases. Les responsables du projet doivent d’abord [configurer les identifiants Apple](docs/NOTARIZATION.md). Si la signature ou la notarisation échoue, la publication de la version associée à cette étiquette s’interrompt.
 
 ## Comment libérer de l’espace disque sur un Mac ?
 

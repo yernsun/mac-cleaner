@@ -39,7 +39,7 @@ O TidyMeter funciona em modo somente leitura. Não move nem apaga arquivos, não
 2. Para verificar o arquivo, baixe [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) na [página da mesma versão](https://github.com/yernsun/mac-cleaner/releases/latest). Na pasta que contém os dois arquivos, execute `shasum -a 256 -c SHA256SUMS`.
 3. Descompacte o arquivo e mova `TidyMeter Mac Cleaner.app` para a pasta Aplicativos.
 
-O app usa uma assinatura ad hoc e não passou pela notarização da Apple. O macOS pode bloquear a cópia baixada. Você também pode compilar o app a partir do código-fonte.
+A versão `v1.2.0` e as compilações locais com as configurações padrão usam assinatura ad hoc e não passaram pela notarização da Apple. O macOS pode bloquear a cópia baixada. Depois que os responsáveis pelo projeto configurarem as credenciais da Apple, as próximas versões serão assinadas com um certificado Developer ID e enviadas à Apple para notarização. Consulte as [notas da versão](https://github.com/yernsun/mac-cleaner/releases) para confirmar se a versão que você vai baixar foi notarizada. Você também pode compilar o app a partir do código-fonte.
 
 ### Compilar a partir do código-fonte
 
@@ -53,7 +53,7 @@ cd mac-cleaner
 open "dist/TidyMeter Mac Cleaner.app"
 ```
 
-O [fluxo do GitHub Actions](.github/workflows/build.yml) compila o app para as duas arquiteturas a cada push, em pull requests para `main` ou quando acionado manualmente. O fluxo extrai o app do ZIP, verifica a assinatura e executa os testes. O envio de uma tag `vX.Y.Z` que corresponda à versão em `Resources/Info.plist` aciona automaticamente a compilação, os testes e a publicação no GitHub Releases.
+O [fluxo do GitHub Actions](.github/workflows/build.yml) compila o app para as duas arquiteturas a cada push, em pull requests para `main` ou quando acionado manualmente. O fluxo extrai o app do ZIP, verifica a assinatura e executa os testes. O envio de uma tag `vX.Y.Z` que corresponda à versão em `Resources/Info.plist` aciona automaticamente a compilação, os testes e a publicação no GitHub Releases. Os mantenedores precisam [configurar as credenciais da Apple](docs/NOTARIZATION.md) antes de enviar a tag. Se a assinatura ou a notarização falhar, o fluxo interrompe a publicação da versão correspondente.
 
 ## Como liberar espaço no Mac
 

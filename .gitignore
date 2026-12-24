@@ -12,3 +12,8 @@ xcuserdata/
 /*.json
 /*.csv
 /*.tsv
+# Developer ID identities and App Store Connect private keys
+*.p12
+*.pfx
+*.p8
+*.keychain-db

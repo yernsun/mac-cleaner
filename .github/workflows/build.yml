@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build and sign Universal 2 app
+      - name: Build Universal 2 app with an ad hoc signature
         run: ./build.sh
       - name: Verify archive and run tests against the extracted app
         run: |
@@ -42,6 +42,8 @@ jobs:
             fi
           fi
           ./test.sh "$app"
+      - name: Test notarization safeguards offline
+        run: ./Tests/NotarizationTest.sh "dist/$ARCHIVE"
       - name: Record archive checksum
         id: checksum
         run: |
@@ -49,7 +51,7 @@ jobs:
           cd dist
           digest=$(shasum -a 256 "$ARCHIVE" | cut -d ' ' -f 1)
           echo "sha256=$digest" >> "$GITHUB_OUTPUT"
-          echo '### TidyMeter Mac Cleaner Universal 2 · SHA-256' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Test build before Developer ID signing · SHA-256' >> "$GITHUB_STEP_SUMMARY"
           echo "$digest  $ARCHIVE" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload TidyMeter Mac Cleaner
         id: upload
@@ -59,8 +61,57 @@ jobs:
           archive: false
           if-no-files-found: error
 
-  release:
+  notarize:
     needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    environment: apple-notarization
+    runs-on: macos-15
+    timeout-minutes: 90
+    outputs:
+      artifact_id: ${{ steps.signed.outputs.artifact-id }}
+      sha256: ${{ steps.package.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          sparse-checkout: Tools/notarize.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Download the tested build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ runner.temp }}/download
+          skip-decompress: true
+      - name: Verify input ZIP, bundle and version
+        env:
+          BUILD_SHA256: ${{ needs.build.outputs.sha256 }}
+        run: ./Tools/notarize.sh prepare
+      - name: Sign with Developer ID Application
+        env:
+          APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: ./Tools/notarize.sh sign
+      - name: Submit to Apple and wait for acceptance
+        env:
+          APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: ./Tools/notarize.sh submit
+      - name: Staple the ticket and verify the final ZIP with Gatekeeper
+        id: package
+        run: ./Tools/notarize.sh package
+      - name: Upload the verified notarized ZIP
+        id: signed
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/tidymeter-signing/TidyMeter-Mac-Cleaner-notarized.zip
+          archive: false
+          if-no-files-found: error
+
+  release:
+    needs: [build, notarize]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -77,16 +128,16 @@ jobs:
           sparse-checkout: LICENSE
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - name: Download the exact artifact tested on macOS
+      - name: Download the verified notarized ZIP
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          artifact-ids: ${{ needs.notarize.outputs.artifact_id }}
           path: ${{ runner.temp }}/download
           skip-decompress: true
       - name: Verify the tag and prepare SHA256SUMS
         env:
           BUILD_COMMIT: ${{ needs.build.outputs.commit }}
-          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+          EXPECTED_SHA256: ${{ needs.notarize.outputs.sha256 }}
         run: |
           [[ "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" == "$BUILD_COMMIT" ]]
           mkdir "$RUNNER_TEMP/release"
@@ -107,5 +158,6 @@ jobs:
             exit 0
           fi
           gh release create "$GITHUB_REF_NAME" --verify-tag --notes-from-tag \
+            --notes "Signed with Developer ID and notarized by Apple. The notarization ticket is attached to the app." \
             --title "TidyMeter Mac Cleaner $GITHUB_REF_NAME" \
             "$RUNNER_TEMP/release/$ARCHIVE" "$RUNNER_TEMP/release/SHA256SUMS"
