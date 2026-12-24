@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
 
-[Download a build](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [Command line](#command-line-and-json) · [FAQ](#faq)
+[**Download the latest Mac app (ZIP)**](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) · [Release notes](https://github.com/yernsun/mac-cleaner/releases/latest) · [Command line](#command-line-and-json) · [FAQ](#faq)
 
 **TidyMeter is a free, open source Mac cleaner and disk space analyzer for macOS.** It ranks folders and large files by disk usage, checks browser and developer caches, and finds duplicate downloads. Click the magnifying glass beside a result to review it in Finder.
 
@@ -35,8 +35,8 @@ TidyMeter is read-only. It never moves files, deletes them, empties the Trash, o
 
 ### Download the Mac app
 
-1. Open [Build TidyMeter Mac Cleaner](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) and choose a successful run on `main`.
-2. Under **Artifacts**, download `TidyMeter-Mac-Cleaner-universal.zip`. GitHub may ask you to sign in for the download.
+1. [Download the latest stable ZIP for Mac](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip). No GitHub account or sign-in is required.
+2. To verify the ZIP, save [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) from the same release alongside it and run `shasum -a 256 -c SHA256SUMS` in that folder.
 3. Unzip the archive and move `TidyMeter Mac Cleaner.app` to Applications.
 
 The build uses an ad hoc signature and has not been notarized by Apple. macOS may block a downloaded copy. You can also build the app locally from source.
@@ -108,7 +108,7 @@ Yes. TidyMeter is a free Mac cleaner for reviewing disk usage and planning manua
 
 ### How can I check for a backdoor or hidden network activity?
 
-Review the [runtime code](Sources) and [workflow](.github/workflows/build.yml) at the commit you plan to use. The app has no built-in network client or remote code download mechanism. For a downloaded build, run `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip` and compare the result with the checksum in the corresponding Actions run summary. This checks the archive against that build. You can also build directly from the reviewed source.
+Review the [runtime code](Sources) and [workflow](.github/workflows/build.yml) at the commit you plan to use. The app has no built-in network client or remote code download mechanism. Checking the ZIP against `SHA256SUMS` from the [same release](https://github.com/yernsun/mac-cleaner/releases/latest) verifies that the download matches the published archive. You can also build directly from the reviewed source.
 
 ### How do I uninstall TidyMeter?
 
@@ -133,3 +133,15 @@ macOS permissions, offline folders and items that change during a scan can limit
 ## Development
 
 TidyMeter is written in Swift and SwiftUI. Translations and localized permission prompts live in [Resources](Resources). The tests check matching translation keys, format placeholders, localized CLI output and filesystem accounting. To regenerate the screenshots on macOS, run `./Tools/screenshots.sh`. The renderer uses [sample data](Tools/Preview.swift) and the app’s own SwiftUI views.
+
+### Publishing a release
+
+Update `CFBundleShortVersionString` in [Info.plist](Resources/Info.plist), increment `CFBundleVersion`, then commit and push the change. Tag that commit with the matching `vX.Y.Z` version. Use the tag message for the release notes.
+
+```bash
+tag="v$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
+git tag -a "$tag"
+git push origin "refs/tags/$tag"
+```
+
+GitHub Actions checks the version in the packaged app, runs the tests and publishes the verified Universal 2 ZIP and `SHA256SUMS` to GitHub Releases. Branch builds and pull requests never publish a release.

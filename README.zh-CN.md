@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
 
-[下载构建产物](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [命令行](#命令行与-json) · [常见问题](#常见问题)
+[**下载最新版 Mac 应用（ZIP）**](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) · [版本说明](https://github.com/yernsun/mac-cleaner/releases/latest) · [命令行](#命令行与-json) · [常见问题](#常见问题)
 
 **TidyMeter Mac Cleaner 是一款免费开源的 Mac 磁盘空间分析工具，能帮你找出最占空间的文件和文件夹。** 打开应用即可检查常见缓存、未挂载的 DMG 和下载目录中的重复文件。也可以单独扫描项目目录，按占用从大到小查看文件，再到 Finder 核对。
 
@@ -28,10 +28,10 @@
 
 支持 **macOS 13 及以上版本**，同时支持 Apple 芯片和 Intel Mac。界面默认跟随系统。扫描完成后，可在工具栏的地球菜单中切换简体中文、繁体中文、英语、日语、德语、法语、西班牙语和葡萄牙语，无需重新扫描。
 
-### 从 GitHub Actions 下载
+### 直接下载 Mac 版
 
-1. 打开 [macOS 构建记录](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml)，选择 main 分支上使用新名称的成功构建。
-2. 在 **Artifacts** 中下载 `TidyMeter-Mac-Cleaner-universal.zip`。若 GitHub 提示登录，请先登录。
+1. [下载最新稳定版 ZIP](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip)，无需注册或登录 GitHub。
+2. 如需校验，请把同一版本的 [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) 和 ZIP 保存到同一个文件夹，在该目录运行 `shasum -a 256 -c SHA256SUMS`。
 3. 解压得到 `TidyMeter Mac Cleaner.app`，将它拖入“应用程序”文件夹。
 
 构建产物使用临时签名（ad hoc），未经 Apple 公证。macOS 可能会阻止首次打开。你也可以在本机从源码构建。
@@ -97,7 +97,7 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 ### 怎样核查是否有后门或隐蔽的网络活动？
 
-可查看对应提交的[运行时代码](Sources)和[构建流程](.github/workflows/build.yml)。当前应用没有内置网络客户端，也没有下载和执行远程代码的机制。下载后运行 `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip`，与对应 Actions 构建摘要中的校验值比对，即可确认压缩包与该次构建一致。也可以直接从审查过的源码编译。
+可查看对应提交的[运行时代码](Sources)和[构建流程](.github/workflows/build.yml)。当前应用没有内置网络客户端，也没有下载和执行远程代码的机制。用[同一版本](https://github.com/yernsun/mac-cleaner/releases/latest)的 `SHA256SUMS` 校验可以确认下载的 ZIP 与发布的文件一致。也可以直接从审查过的源码编译。
 
 ### 卸载后会留下什么？
 
@@ -122,6 +122,18 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 ## 开发和构建
 
 应用使用 Swift 和 SwiftUI 编写，翻译与权限说明位于 [Resources](Resources)。[自动构建流程](.github/workflows/build.yml) 在推送、面向 main 的拉取请求和手动触发时运行，打包后解压验证双架构签名并执行测试。运行 `./Tools/screenshots.sh` 可用[虚构数据](Tools/Preview.swift)和真实界面重新生成配图。
+
+### 发布新版本
+
+在 [Info.plist](Resources/Info.plist) 中更新版本号 `CFBundleShortVersionString`，递增构建号 `CFBundleVersion`，提交并推送改动。然后为该提交创建同版本的 `vX.Y.Z` 标签，在编辑器中填写发布说明并保存。
+
+```bash
+tag="v$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
+git tag -a "$tag"
+git push origin "refs/tags/$tag"
+```
+
+GitHub Actions 会核对压缩包内的应用版本，测试通过后自动将 Universal 2 安装包和 `SHA256SUMS` 发布到 GitHub Releases。普通分支推送和拉取请求均不会发布版本。
 
 ## 许可证
 

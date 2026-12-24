@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
 
-[Build herunterladen](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [Befehlszeile und JSON](#befehlszeile-und-json) · [FAQ](#faq)
+[Mac-App herunterladen (ZIP)](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) · [Aktuelle Version](https://github.com/yernsun/mac-cleaner/releases/latest) · [Befehlszeile und JSON](#befehlszeile-und-json) · [FAQ](#faq)
 
 **TidyMeter ist ein kostenloser, quelloffener Mac Cleaner zur Analyse des Speicherplatzes unter macOS.** Die App sortiert Ordner und große Dateien nach Speicherbedarf, prüft die Caches von Browsern und Entwicklungswerkzeugen und findet doppelte Downloads. Klicke auf die Lupe neben einem Ergebnis, um das Objekt im Finder zu prüfen.
 
@@ -35,8 +35,8 @@ TidyMeter greift nur lesend auf deine Dateien zu. Die App verschiebt und löscht
 
 ### Mac-App herunterladen
 
-1. Öffne [Build TidyMeter Mac Cleaner](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) und wähle einen erfolgreich abgeschlossenen Lauf für den Branch `main`.
-2. Lade unter **Artifacts** die Datei `TidyMeter-Mac-Cleaner-universal.zip` herunter. GitHub fordert dich dafür möglicherweise zur Anmeldung auf.
+1. Lade die [aktuelle stabile Version als ZIP](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) herunter. Dafür ist keine Anmeldung bei GitHub nötig.
+2. Zur optionalen Prüfung vor dem Entpacken lade [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) von der [Release-Seite](https://github.com/yernsun/mac-cleaner/releases/latest) derselben Version in den Ordner mit der ZIP-Datei. Führe dort `shasum -a 256 -c SHA256SUMS` aus.
 3. Entpacke das Archiv und verschiebe `TidyMeter Mac Cleaner.app` in den Ordner „Programme“.
 
 Die App trägt eine Ad-hoc-Signatur und wurde von Apple nicht notarisiert. macOS kann den Start einer heruntergeladenen Kopie blockieren. Du kannst die App auch lokal aus dem Quellcode erstellen.
@@ -54,6 +54,8 @@ open "dist/TidyMeter Mac Cleaner.app"
 ```
 
 Der [GitHub-Actions-Workflow](.github/workflows/build.yml) erstellt die App für beide Prozessorarchitekturen. Er startet bei jedem Push, bei Pull Requests für `main` und bei manueller Ausführung. Vor dem Hochladen entpackt er das ZIP-Archiv, prüft die Signatur der App und führt die Tests aus.
+
+Wenn du ein Tag im Format `vX.Y.Z` pushst und die Versionsnummer mit der in [Info.plist](Resources/Info.plist) übereinstimmt, wird die App automatisch gebaut, getestet und bei erfolgreichen Tests als GitHub-Release veröffentlicht.
 
 ## Speicherplatz auf dem Mac freigeben
 
@@ -108,7 +110,9 @@ Ja. Mit TidyMeter kannst du die Speicherbelegung kostenlos prüfen und eine manu
 
 ### Wie prüfe ich die App auf Hintertüren oder versteckte Netzwerkaktivität?
 
-Prüfe den [Programmcode](Sources) und den [Workflow](.github/workflows/build.yml) für genau den Commit, den du verwenden möchtest. Die App enthält keinen Netzwerkclient und lädt keinen Code aus dem Internet nach. Bei einem heruntergeladenen Build kannst du mit `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip` die Prüfsumme ermitteln. Vergleiche sie mit der Prüfsumme in der Zusammenfassung des zugehörigen GitHub-Actions-Laufs. So prüfst du, ob das Archiv mit diesem Build übereinstimmt. Du kannst die App auch direkt aus dem geprüften Quellcode erstellen.
+Prüfe den [Programmcode](Sources) und den [Workflow](.github/workflows/build.yml) für genau den Commit, den du verwenden möchtest. Die App enthält keinen Netzwerkclient und lädt keinen Code aus dem Internet nach. Du kannst die App auch direkt aus dem geprüften Quellcode erstellen.
+
+Um den Download zu prüfen, speichere `TidyMeter-Mac-Cleaner-universal.zip` und `SHA256SUMS` aus [demselben Release](https://github.com/yernsun/mac-cleaner/releases/latest) im selben Ordner. Führe dort `shasum -a 256 -c SHA256SUMS` aus. Die Ausgabe `TidyMeter-Mac-Cleaner-universal.zip: OK` bestätigt, dass die Prüfsumme des ZIP-Archivs mit der veröffentlichten Prüfsumme übereinstimmt.
 
 ### Wie deinstalliere ich TidyMeter?
 

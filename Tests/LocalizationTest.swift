@@ -83,6 +83,8 @@ import Foundation
             let file = guide(language)
             let text = try String(contentsOfFile: file, encoding: .utf8)
             precondition(text.contains("--lang " + Language.options), "Outdated CLI options in \(file)")
+            let download = "https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip"
+            precondition(text.contains("](\(download))"), "Missing public download in \(file)")
             for other in Language.supported where other != language {
                 precondition(text.contains("](\(guide(other)))"), "\(file) missing link to \(guide(other))")
             }

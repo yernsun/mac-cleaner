@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
 
-[アプリをダウンロード](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [コマンドライン](#コマンドラインと-json) · [FAQ](#faq)
+[Mac アプリをダウンロード（ZIP）](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) · [最新リリース](https://github.com/yernsun/mac-cleaner/releases/latest) · [コマンドライン](#コマンドラインと-json) · [FAQ](#faq)
 
 **TidyMeter は、Mac のストレージ使用量を分析できる無料のオープンソースクリーナーです。** フォルダや大きなファイルを使用量の多い順に表示し、ブラウザや開発ツールのキャッシュ、重複したダウンロードファイルを探します。結果の横にある虫眼鏡をクリックすると、該当する項目を Finder で確認できます。
 
@@ -35,8 +35,8 @@ TidyMeter は読み取り専用です。ファイルを移動・削除したり�
 
 ### Mac アプリをダウンロードする
 
-1. [Build TidyMeter Mac Cleaner](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) を開き、`main` ブランチで成功した実行を選択します。
-2. **Artifacts** から `TidyMeter-Mac-Cleaner-universal.zip` をダウンロードします。GitHub へのサインインを求められる場合があります。
+1. [最新の安定版（ZIP）](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip)をダウンロードします。GitHub へのサインインは不要です。
+2. 展開前にチェックサムを確認する場合は、[リリースページ](https://github.com/yernsun/mac-cleaner/releases/latest)から ZIP と同じバージョンの [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) をダウンロードします。両方のファイルを同じフォルダに保存し、そこで `shasum -a 256 -c SHA256SUMS` を実行します。
 3. ZIP を展開し、`TidyMeter Mac Cleaner.app` を「アプリケーション」フォルダに移動します。
 
 配布用のアプリにはアドホック署名を付けています。Apple の公証は受けていないため、ダウンロードしたアプリの起動が macOS によってブロックされる場合があります。ソースコードから手元の Mac でビルドすることもできます。
@@ -54,6 +54,8 @@ open "dist/TidyMeter Mac Cleaner.app"
 ```
 
 [GitHub Actions のワークフロー](.github/workflows/build.yml)は、プッシュ時、`main` 宛てのプルリクエスト作成・更新時、および手動実行時に、両方のアーキテクチャ向けにアプリをビルドします。ZIP を展開してアプリの署名を検証し、テストを実行してからアーカイブをアップロードします。
+
+[Info.plist](Resources/Info.plist) のバージョン番号と一致する `vX.Y.Z` 形式のタグをプッシュすると、ビルドとテストが自動で実行されます。テストに合格すると GitHub Releases に公開されます。
 
 ## Mac の空き容量を増やすには
 
@@ -108,7 +110,9 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 ### バックドアや隠れたネットワーク通信の有無を確認するには？
 
-使用するコミットを開き、[アプリのコード](Sources)と[ワークフロー](.github/workflows/build.yml)を確認してください。アプリにはネットワーククライアントや外部からコードをダウンロードする仕組みは組み込まれていません。配布版をダウンロードした場合は `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip` を実行し、該当する GitHub Actions の実行概要に記載されたチェックサムと比較できます。これにより、ダウンロードしたアーカイブがそのビルドと一致するか確認できます。確認したソースコードから直接ビルドすることもできます。
+使用するコミットを開き、[アプリのコード](Sources)と[ワークフロー](.github/workflows/build.yml)を確認してください。アプリにはネットワーククライアントや外部からコードをダウンロードする仕組みは組み込まれていません。確認したソースコードから直接ビルドすることもできます。
+
+配布版を検証するには、[同じリリース](https://github.com/yernsun/mac-cleaner/releases/latest)の `TidyMeter-Mac-Cleaner-universal.zip` と `SHA256SUMS` を同じフォルダに保存し、そのフォルダで `shasum -a 256 -c SHA256SUMS` を実行します。`TidyMeter-Mac-Cleaner-universal.zip: OK` と表示されれば、ZIP のチェックサムは公開された値と一致しています。
 
 ### TidyMeter をアンインストールするには？
 

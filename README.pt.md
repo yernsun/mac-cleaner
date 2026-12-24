@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **Português**
 
-[Baixar o app](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [Linha de comando](#linha-de-comando-e-json) · [Perguntas frequentes](#perguntas-frequentes)
+[Baixar a versão estável mais recente (ZIP)](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) · [Notas da versão](https://github.com/yernsun/mac-cleaner/releases/latest) · [Linha de comando](#linha-de-comando-e-json) · [Perguntas frequentes](#perguntas-frequentes)
 
 **O TidyMeter é um app gratuito e de código aberto para analisar o espaço em disco e planejar a limpeza do Mac.** Ele organiza pastas e arquivos grandes por espaço ocupado, verifica caches de navegadores e ferramentas de desenvolvimento e identifica downloads duplicados. Clique na lupa ao lado de um resultado para conferir o item no Finder.
 
@@ -35,8 +35,8 @@ O TidyMeter funciona em modo somente leitura. Não move nem apaga arquivos, não
 
 ### Baixar o app para Mac
 
-1. Abra [Build TidyMeter Mac Cleaner](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) e escolha uma execução concluída com sucesso na branch `main`.
-2. Em **Artifacts**, baixe `TidyMeter-Mac-Cleaner-universal.zip`. Talvez seja necessário entrar no GitHub.
+1. [Baixe a versão estável mais recente do TidyMeter (ZIP)](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip). Não é preciso entrar no GitHub.
+2. Para verificar o arquivo, baixe [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS) na [página da mesma versão](https://github.com/yernsun/mac-cleaner/releases/latest). Na pasta que contém os dois arquivos, execute `shasum -a 256 -c SHA256SUMS`.
 3. Descompacte o arquivo e mova `TidyMeter Mac Cleaner.app` para a pasta Aplicativos.
 
 O app usa uma assinatura ad hoc e não passou pela notarização da Apple. O macOS pode bloquear a cópia baixada. Você também pode compilar o app a partir do código-fonte.
@@ -53,7 +53,7 @@ cd mac-cleaner
 open "dist/TidyMeter Mac Cleaner.app"
 ```
 
-O [fluxo do GitHub Actions](.github/workflows/build.yml) compila para as duas arquiteturas a cada push, em pull requests para `main` ou quando acionado manualmente. Antes de disponibilizar o ZIP, o fluxo extrai o app, verifica a assinatura e executa os testes.
+O [fluxo do GitHub Actions](.github/workflows/build.yml) compila o app para as duas arquiteturas a cada push, em pull requests para `main` ou quando acionado manualmente. O fluxo extrai o app do ZIP, verifica a assinatura e executa os testes. O envio de uma tag `vX.Y.Z` que corresponda à versão em `Resources/Info.plist` aciona automaticamente a compilação, os testes e a publicação no GitHub Releases.
 
 ## Como liberar espaço no Mac
 
@@ -108,7 +108,7 @@ Sim. O TidyMeter é uma ferramenta gratuita para analisar o uso do disco e plane
 
 ### Como verificar se há uma porta dos fundos ou atividade de rede oculta?
 
-Examine o [código do app](Sources) e o [fluxo de compilação](.github/workflows/build.yml) no commit que pretende usar. O app não inclui um cliente de rede nem um mecanismo para baixar código remoto. Se baixou o ZIP, execute `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip` e compare o resultado com o valor no resumo da execução correspondente do GitHub Actions. Isso permite conferir se o arquivo corresponde àquela compilação. Outra opção é compilar diretamente o código que você examinou.
+Examine o [código do app](Sources) e o [fluxo de compilação](.github/workflows/build.yml) no commit que pretende usar. O app não inclui um cliente de rede nem um mecanismo para baixar código remoto. Para conferir a integridade do ZIP, use o arquivo `SHA256SUMS` da mesma versão no [GitHub Releases](https://github.com/yernsun/mac-cleaner/releases/latest). O comando `shasum -a 256 -c SHA256SUMS` verifica apenas esse ZIP. Outra opção é compilar diretamente o código que você examinou.
 
 ### Como desinstalar o TidyMeter?
 

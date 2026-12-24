@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
 
-[下載 Mac 版](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [命令列](#命令列與-json) · [常見問題](#常見問題)
+[下載最新穩定版（ZIP）](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip) · [版本說明](https://github.com/yernsun/mac-cleaner/releases/latest) · [命令列](#命令列與-json) · [常見問題](#常見問題)
 
 **TidyMeter Mac Cleaner 是一款免費開源的 Mac 磁碟空間分析工具，能幫你找出最佔空間的檔案和資料夾。** 開啟 App 即可檢查常用快取、未掛載的 DMG 和「下載項目」中的重複檔案。你也可以單獨掃描專案資料夾，依磁碟用量從大到小查看結果，再到 Finder 確認檔案用途。
 
@@ -28,10 +28,10 @@
 
 支援 **macOS 13 Ventura 或以上版本**，同一個 Universal 2 版本適用於配備 Apple 晶片或 Intel 處理器的 Mac。介面預設跟隨系統語言。掃描完成後，可從工具列的地球圖示切換繁體中文、簡體中文、英文、日文、德文、法文、西班牙文和葡萄牙文，無須重新掃描。
 
-### 從 GitHub Actions 下載
+### 下載 Mac 版
 
-1. 開啟 [macOS 建置紀錄](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml)，選擇 `main` 分支上一次成功的建置。
-2. 在 **Artifacts** 區段下載 `TidyMeter-Mac-Cleaner-universal.zip`。若 GitHub 要求登入，請先登入。
+1. [直接下載最新穩定版 TidyMeter（ZIP）](https://github.com/yernsun/mac-cleaner/releases/latest/download/TidyMeter-Mac-Cleaner-universal.zip)，無須登入 GitHub。
+2. 若要驗證壓縮檔，請從[同一版本的發行頁面](https://github.com/yernsun/mac-cleaner/releases/latest)下載 [SHA256SUMS](https://github.com/yernsun/mac-cleaner/releases/latest/download/SHA256SUMS)，將兩個檔案放在同一個資料夾，並在該資料夾中執行 `shasum -a 256 -c SHA256SUMS`。
 3. 解壓縮後，將 `TidyMeter Mac Cleaner.app` 拖入「應用程式」檔案夾。
 
 此版本採用臨時簽章（ad hoc），未經 Apple 公證。macOS 可能會阻止你開啟下載的 App。你也可以在自己的 Mac 上從原始碼建置。
@@ -95,7 +95,7 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 ### 如何檢查是否有後門或隱藏的網路活動？
 
-請檢閱對應版本的[程式碼](Sources)與[建置流程](.github/workflows/build.yml)。目前的 App 未內建網路用戶端，也沒有下載及執行遠端程式碼的機制。下載後執行 `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip`，比對該次 Actions 建置摘要中的雜湊值，即可確認壓縮檔與該次建置相符。你也可以直接從檢閱過的原始碼編譯。
+請檢閱對應版本的[程式碼](Sources)與[建置流程](.github/workflows/build.yml)。目前的 App 未內建網路用戶端，也沒有下載及執行遠端程式碼的機制。若要確認 ZIP 是否完整，請使用 [GitHub Releases](https://github.com/yernsun/mac-cleaner/releases/latest) 上同一版本的 `SHA256SUMS` 檔案，執行 `shasum -a 256 -c SHA256SUMS`。這項檢查只會驗證該 ZIP 的雜湊值。你也可以直接從檢閱過的原始碼編譯。
 
 ### 移除 App 後會留下什麼？
 
@@ -119,7 +119,9 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 ## 開發與建置
 
-TidyMeter 使用 Swift 和 SwiftUI 開發，翻譯與權限說明位於 [Resources](Resources)。[自動建置流程](.github/workflows/build.yml)會在推送程式碼、提出合併至 `main` 的 Pull Request 或手動觸發時執行。封裝後會解壓縮、驗證兩種架構的簽章並執行測試。執行 `./Tools/screenshots.sh` 即可使用[虛構的範例資料](Tools/Preview.swift)和實際介面重新產生截圖。
+TidyMeter 使用 Swift 和 SwiftUI 開發，翻譯與權限說明位於 [Resources](Resources)。[自動建置流程](.github/workflows/build.yml)會在推送程式碼、提出合併至 `main` 的 Pull Request 或手動觸發時執行。封裝後會解壓縮、驗證兩種架構的簽章並執行測試。推送與 `Resources/Info.plist` 版本號相符的 `vX.Y.Z` 標籤時，系統會自動建置、測試並發佈至 GitHub Releases。
+
+執行 `./Tools/screenshots.sh` 即可使用[虛構的範例資料](Tools/Preview.swift)和實際介面重新產生截圖。
 
 ## 授權條款
 
