@@ -6,6 +6,35 @@ import ImageIO
 
 @main
 enum Preview {
+    static func captions(_ language: Language) -> (cache: String, duplicates: String, privacy: String, sample: String) {
+        switch language {
+        case .english, .system:
+            return ("See what’s taking up space on your Mac.", "Spot duplicate downloads. Keep the original.",
+                    "Open source   ·   No ads   ·   No telemetry   ·   No background service", "DEMO DATA")
+        case .simplified:
+            return ("看看 Mac 空间都用在哪儿。", "核对重复下载，保留需要的那一份。",
+                    "源码公开可审查   ·   无广告   ·   无遥测   ·   无常驻服务", "演示数据")
+        case .traditional:
+            return ("看看 Mac 的空間都用在哪裡。", "找出重複下載的檔案，保留需要的那一份。",
+                    "原始碼公開可查   ·   無廣告   ·   無遙測   ·   無常駐服務", "示範資料")
+        case .japanese:
+            return ("Mac の容量を何が使っているか、ひと目で。", "重複するダウンロードを見つけて、必要なファイルを残す。",
+                    "オープンソース   ·   広告なし   ·   テレメトリなし   ·   常駐サービスなし", "サンプルデータ")
+        case .german:
+            return ("Was belegt Speicherplatz auf deinem Mac?", "Doppelte Downloads finden. Das Original behalten.",
+                    "Open Source   ·   Keine Werbung   ·   Keine Telemetrie   ·   Kein Hintergrunddienst", "BEISPIELDATEN")
+        case .french:
+            return ("Qu’est-ce qui prend de la place sur votre Mac ?", "Repérez les doublons et gardez l’original.",
+                    "Code ouvert   ·   Sans publicité   ·   Sans télémétrie   ·   Sans service en arrière-plan", "DONNÉES FICTIVES")
+        case .spanish:
+            return ("Descubre qué ocupa espacio en tu Mac.", "Identifica las descargas duplicadas y conserva el original.",
+                    "Código abierto   ·   Sin anuncios   ·   Sin telemetría   ·   Sin servicios en segundo plano", "DATOS DE EJEMPLO")
+        case .portuguese:
+            return ("Veja o que ocupa espaço no seu Mac.", "Encontre downloads duplicados e guarde o original.",
+                    "Código aberto   ·   Sem anúncios   ·   Sem telemetria   ·   Sem serviços em segundo plano", "DADOS FICTÍCIOS")
+        }
+    }
+
     static func sample(_ group: Group) -> ScanModel {
         let disk = DiskInfo(total: 512_000_000_000, free: 154_000_000_000, available: 181_500_000_000)
         let model = ScanModel(disk: disk)
@@ -41,21 +70,18 @@ enum Preview {
     @MainActor static func render(language: Language, group: Group, file: String) throws {
         Localization.language = language
         let dark = group == .duplicate
-        let chinese = language == .simplified
-        let headline = dark
-            ? (chinese ? "核对重复下载，保留需要的那一份。" : "Spot duplicate downloads. Keep the original.")
-            : (chinese ? "看看 Mac 空间都用在哪儿。" : "See what’s taking up space on your Mac.")
+        let copy = captions(language)
+        let headline = dark ? copy.duplicates : copy.cache
         let scene = VStack(spacing: 19) {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 7) {
                     Text(headline).font(.system(size: 32, weight: .bold, design: .rounded))
                         .foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
-                    Text(chinese ? "源码公开可审查   ·   无广告   ·   无遥测   ·   无常驻服务"
-                                 : "Open source   ·   No ads   ·   No telemetry   ·   No background service")
+                    Text(copy.privacy)
                         .font(.system(size: 16, weight: .medium)).foregroundStyle(.white.opacity(0.86))
                 }
                 Spacer()
-                Text(chinese ? "演示数据" : "DEMO DATA")
+                Text(copy.sample)
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .tracking(1.5).foregroundStyle(Color(red: 0.61, green: 0.96, blue: 0.9))
             }.padding(.horizontal, 5).frame(height: 76)
@@ -108,7 +134,9 @@ enum Preview {
         _ = NSApplication.shared
         NSApp.setActivationPolicy(.prohibited)
         NSApp.applicationIconImage = NSImage(contentsOfFile: "Resources/AppIcon.icns")
-        for (language, suffix) in [(Language.english, "en"), (.simplified, "zh")] {
+        let requested = CommandLine.arguments.dropFirst()
+        for language in Language.supported where requested.isEmpty || requested.contains(language.rawValue) {
+            let suffix = language == .simplified ? "zh" : language.rawValue
             try render(language: language, group: .cache, file: "docs/images/tidymeter-mac-cleaner-\(suffix).png")
             try render(language: language, group: .duplicate, file: "docs/images/tidymeter-duplicate-finder-\(suffix).png")
         }

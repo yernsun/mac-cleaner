@@ -22,7 +22,7 @@
 "panel.folder" = "Choose a Folder to Scan";
 "panel.scan" = "Scan";
 "panel.missing" = "Some items have moved or are unavailable. Scan again to refresh the results.";
-"cli.invalidLanguage" = "Expected --lang system, en, zh-Hans, zh-Hant, or ja.";
+"cli.invalidLanguage" = "Expected --lang %@.";
 "cli.space" = "Disk space free %@ / %@";
 "cli.available" = "Estimated available space %@ (includes purgeable space)";
 "cli.partial" = "(partially readable)";
@@ -34,4 +34,9 @@
 "cli.unreadable" = "Unavailable";
 "cli.folders" = "Largest folders (parent totals include subfolders)";
 "cli.files" = "Largest files (≥ 100 MB)";
-"cli.usage" = "Usage  TidyMeter (--quick or --scan FOLDER) [--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "Usage  TidyMeter (--quick or --scan FOLDER) [--json] [--lang %@]";
+
+"unit.byte" = "B";
+"unit.kb" = "KB";
+"unit.mb" = "MB";
+"unit.gb" = "GB";

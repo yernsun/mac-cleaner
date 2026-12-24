@@ -36,13 +36,16 @@ import Foundation
         Localization.language = .english
         let title = report[.cache][0].title
         precondition(title == tr("audit.rule.npm.title"))
-        Localization.language = .traditional
-        precondition(report[.cache][0].title != title)
-        precondition(report[.duplicate][0].hint == tr("audit.duplicate.keep", "样本.zip"))
-        let decoded = try JSONDecoder().decode(QuickReport.self, from: JSONEncoder().encode(report))
-        precondition(decoded.priority == report.priority)
-        precondition(decoded[.cache][0].title == report[.cache][0].title)
-        precondition(decoded[.duplicate][0].hint == report[.duplicate][0].hint)
+        for language in Language.supported {
+            Localization.language = language
+            precondition(report[.cache][0].title == tr("audit.rule.npm.title"))
+            if language != .english { precondition(report[.cache][0].title != title) }
+            precondition(report[.duplicate][0].hint == tr("audit.duplicate.keep", "样本.zip"))
+            let decoded = try JSONDecoder().decode(QuickReport.self, from: JSONEncoder().encode(report))
+            precondition(decoded.priority == report.priority)
+            precondition(decoded[.cache][0].title == report[.cache][0].title)
+            precondition(decoded[.duplicate][0].hint == report[.duplicate][0].hint)
+        }
         print("Audit tests passed")
     }
 }

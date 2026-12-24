@@ -26,15 +26,22 @@ done
 fixture="$work/sample folder"
 mkdir "$fixture"
 echo "TidyMeter" > "$fixture/test.txt"
-for language in en zh-Hans zh-Hant ja; do
-    case "$language" in
-        en) usage=Usage ;;
-        zh-*) usage=用法 ;;
-        ja) usage=使い方 ;;
-    esac
-    "$cli" --lang "$language" --help | grep -F "$usage"
+"$cli" --lang en --scan "$fixture" --json > "$work/reference.json"
+options='system|en|zh-Hans|zh-Hant|ja|de|fr|es|pt'
+for dir in "$app"/Contents/Resources/*.lproj; do
+    language=$(basename "$dir" .lproj)
+    usage=$(sed -n 's/^"cli\.usage" = "\(.*\)";$/\1/p' "$dir/Localizable.strings")
+    [[ -n "$usage" ]]
+    "$cli" --lang "$language" --help | grep -Fx -- "${usage//%@/$options}"
     "$cli" --lang "$language" --scan "$fixture" --json > "$work/$language.json"
     plutil -extract total raw -expect integer "$work/$language.json" >/dev/null
-    cmp "$work/en.json" "$work/$language.json"
+    cmp "$work/reference.json" "$work/$language.json"
 done
+[[ "$("$cli" --lang pt-BR --help)" == "$("$cli" --lang pt --help)" ]]
+if "$cli" --lang xx-YY --help 2>"$work/error"; then
+    exit 1
+else
+    [[ $? -eq 2 ]]
+fi
+grep -F -- "$options" "$work/error"
 echo "CLI tests passed"

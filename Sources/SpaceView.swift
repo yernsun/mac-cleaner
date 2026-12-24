@@ -53,7 +53,7 @@ struct SpaceView: View {
                 nav(.group(group), model.quick.map { volumeSize($0[group].bytes) })
             }
             sectionTitle(tr("view.section.others"))
-            nav(.group(.review), model.quick.map { tr("view.items.count", $0[.review].count) })
+            nav(.group(.review), model.quick.map { "\($0[.review].count)" })
             sectionTitle(tr("view.section.folders"))
             nav(.folders)
             nav(.files)
@@ -99,8 +99,9 @@ struct SpaceView: View {
         HStack {
             Text(text)
             Spacer()
-            if let subtitle { Text(subtitle).monospacedDigit() }
-        }.foregroundStyle(.secondary).font(.caption.weight(.medium)).padding(.horizontal, 9)
+            if let subtitle { Text(subtitle).monospacedDigit().fixedSize() }
+        }.lineLimit(1).minimumScaleFactor(0.8)
+            .foregroundStyle(.secondary).font(.caption.weight(.medium)).padding(.horizontal, 9)
             .padding(.top, 18).padding(.bottom, 5)
     }
 
@@ -109,10 +110,10 @@ struct SpaceView: View {
             HStack(spacing: 8) {
                 Image(systemName: dest.icon).font(.system(size: 14, weight: .medium))
                     .foregroundStyle(page == dest ? Color.white : dest.color).frame(width: 18)
-                Text(dest.title).fontWeight(page == dest ? .medium : .regular).minimumScaleFactor(0.85)
+                Text(dest.title).fontWeight(page == dest ? .medium : .regular).minimumScaleFactor(0.8)
                 Spacer(minLength: 0)
                 if let amount {
-                    Text(amount).font(.system(size: 11)).monospacedDigit()
+                    Text(amount).font(.system(size: 11)).monospacedDigit().fixedSize()
                         .foregroundStyle(page == dest ? Color.white.opacity(0.9) : .secondary)
                 }
             }.lineLimit(1).padding(.horizontal, 9).frame(height: 35)
@@ -124,14 +125,17 @@ struct SpaceView: View {
 
     private var toolbar: some View {
         HStack(spacing: 10) {
-            Label(tr("view.readOnly"), systemImage: "lock").font(.callout).foregroundStyle(.secondary)
+            ViewThatFits(in: .horizontal) {
+                Label(tr("view.readOnly"), systemImage: "lock").fixedSize()
+                Label(tr("view.readOnly"), systemImage: "lock").labelStyle(.iconOnly)
+            }.font(.callout).foregroundStyle(.secondary).help(tr("view.readOnly"))
             LanguagePicker(model: model)
             Spacer(minLength: 0)
             Button { model.start() } label: { Label(tr("view.scan.quick"), systemImage: "arrow.clockwise") }
-                .keyboardShortcut("r", modifiers: .command)
-            Button(tr("view.scan.home")) { model.start(folderPath: home) }
+                .keyboardShortcut("r", modifiers: .command).fixedSize()
+            Button(tr("view.scan.home")) { model.start(folderPath: home) }.fixedSize()
             Button { model.chooseFolder() } label: { Label(tr("view.scan.choose"), systemImage: "folder.badge.plus") }
-                .keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent)
+                .keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).fixedSize()
         }.disabled(model.busy).lineLimit(1).padding(.horizontal, 16).frame(height: 58)
     }
 

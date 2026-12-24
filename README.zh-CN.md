@@ -1,6 +1,8 @@
 # TidyMeter · Mac 清理助手
 
-[English](README.md) · **简体中文** · [下载构建产物](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml)
+[English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
+
+[下载构建产物](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [命令行](#命令行与-json) · [常见问题](#常见问题)
 
 **TidyMeter Mac Cleaner 是一款免费开源的 Mac 磁盘空间分析工具，能帮你找出最占空间的文件和文件夹。** 打开应用即可检查常见缓存、未挂载的 DMG 和下载目录中的重复文件。也可以单独扫描项目目录，按占用从大到小查看文件，再到 Finder 核对。
 
@@ -24,7 +26,7 @@
 
 ## 安装
 
-支持 **macOS 13 及以上版本**，同时支持 Apple 芯片和 Intel Mac。界面默认跟随系统。扫描完成后，可在工具栏切换简体中文、繁体中文、英语和日语，无需重新扫描。
+支持 **macOS 13 及以上版本**，同时支持 Apple 芯片和 Intel Mac。界面默认跟随系统。扫描完成后，可在工具栏的地球菜单中切换简体中文、繁体中文、英语、日语、德语、法语、西班牙语和葡萄牙语，无需重新扫描。
 
 ### 从 GitHub Actions 下载
 
@@ -81,7 +83,9 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 "$tidymeter" --scan "$HOME/Downloads" --json > downloads.json
 ```
 
-两种扫描均支持 `--lang system|en|zh-Hans|zh-Hant|ja` 和 `--json`。快速检查的 JSON 在 `items` 下使用固定分组键 `cache`、`image`、`duplicate`、`review`，切换语言不会改变键名。
+两种扫描均支持 `--lang system|en|zh-Hans|zh-Hant|ja|de|fr|es|pt` 和 `--json`。也可以指定 `de-AT`、`fr-CA`、`es-MX` 等地区代码。`pt-BR` 和 `pt-PT` 共用巴西葡萄牙语译文。
+
+快速检查的 JSON 在 `items` 下使用固定分组键 `cache`、`image`、`duplicate`、`review`，切换语言不会改变键名。
 
 `--scan` 的文本输出分别列出占用最大的 25 个目录和 25 个文件。JSON 返回所有达到显示下限的项目，大小以字节为单位。报告包含完整路径，分享前请检查隐私信息。
 

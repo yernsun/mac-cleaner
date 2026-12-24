@@ -1,0 +1,6 @@
+"CFBundleName" = "TidyMeter";
+"CFBundleDisplayName" = "TidyMeter Mac Cleaner";
+"NSDownloadsFolderUsageDescription" = "Rechercher les images disque non montées et les doublons dans Téléchargements. Aucun fichier ne sera supprimé.";
+"NSDocumentsFolderUsageDescription" = "Mesurer l’espace occupé dans Documents et dans les dossiers de projet de votre choix.";
+"NSDesktopFolderUsageDescription" = "Mesurer l’espace occupé sur le bureau lorsque vous l’incluez dans une analyse.";
+"NSRemovableVolumesUsageDescription" = "Mesurer l’espace occupé dans les dossiers de votre choix sur les disques externes.";

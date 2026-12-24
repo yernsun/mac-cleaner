@@ -8,10 +8,11 @@ func compactPath(_ path: String) -> String {
 }
 func volumeSize(_ bytes: Int64) -> String {
     let size = Double(bytes)
-    if bytes >= 1_000_000_000 { return String(format: "%.2f GB", size / 1e9) }
-    if bytes >= 1_000_000 { return String(format: "%.1f MB", size / 1e6) }
-    if bytes >= 1_000 { return String(format: "%.1f KB", size / 1e3) }
-    return "\(bytes) B"
+    let locale = Locale(identifier: Localization.language.effective.rawValue)
+    if bytes >= 1_000_000_000 { return String(format: "%.2f %@", locale: locale, size / 1e9, tr("unit.gb")) }
+    if bytes >= 1_000_000 { return String(format: "%.1f %@", locale: locale, size / 1e6, tr("unit.mb")) }
+    if bytes >= 1_000 { return String(format: "%.1f %@", locale: locale, size / 1e3, tr("unit.kb")) }
+    return "\(bytes) " + tr("unit.byte")
 }
 
 struct DiskInfo: Codable {

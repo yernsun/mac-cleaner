@@ -22,7 +22,7 @@
 "panel.folder" = "选择要统计的文件夹";
 "panel.scan" = "扫描";
 "panel.missing" = "部分路径已改变或无法访问，请重新扫描。";
-"cli.invalidLanguage" = "--lang 支持 system、en、zh-Hans、zh-Hant 或 ja。";
+"cli.invalidLanguage" = "--lang 支持 %@。";
 "cli.space" = "磁盘空闲 %@ / %@";
 "cli.available" = "系统估算可用 %@（含可回收空间）";
 "cli.partial" = "（部分可读）";
@@ -34,4 +34,9 @@
 "cli.unreadable" = "无法读取";
 "cli.folders" = "占用最大的目录（父目录包含子目录，不能累加）";
 "cli.files" = "占用最大的文件（≥ 100 MB）";
-"cli.usage" = "用法  TidyMeter（--quick 或 --scan 目录）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "用法  TidyMeter（--quick 或 --scan 目录）[--json] [--lang %@]";
+
+"unit.byte" = "B";
+"unit.kb" = "KB";
+"unit.mb" = "MB";
+"unit.gb" = "GB";

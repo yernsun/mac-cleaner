@@ -22,7 +22,7 @@
 "panel.folder" = "スキャンするフォルダを選択";
 "panel.scan" = "スキャン";
 "panel.missing" = "移動した項目やアクセスできない項目があります。再度スキャンしてください。";
-"cli.invalidLanguage" = "--lang には system、en、zh-Hans、zh-Hant、ja を指定してください。";
+"cli.invalidLanguage" = "--lang には %@ を指定してください。";
 "cli.space" = "ディスクの空き容量 %@ / %@";
 "cli.available" = "推定利用可能容量 %@（消去可能な領域を含む）";
 "cli.partial" = "（一部のみ読み取り可能）";
@@ -34,4 +34,9 @@
 "cli.unreadable" = "読み取り不可";
 "cli.folders" = "容量の大きいフォルダ（親フォルダは子フォルダを含みます）";
 "cli.files" = "容量の大きいファイル（100 MB 以上）";
-"cli.usage" = "使い方  TidyMeter（--quick または --scan フォルダ）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "使い方  TidyMeter（--quick または --scan フォルダ）[--json] [--lang %@]";
+
+"unit.byte" = "B";
+"unit.kb" = "KB";
+"unit.mb" = "MB";
+"unit.gb" = "GB";

@@ -11,4 +11,4 @@ xcrun swiftc -swift-version 5 -target "$(uname -m)-apple-macosx13.0" -sdk "$(xcr
     -module-cache-path "$work/modules" \
     Sources/{App,Audit,CLI,Downloads,LanguagePicker,Localization,SpaceView,TreeWalk}.swift \
     Tools/Preview.swift -o "$contents/MacOS/TidyMeter"
-"$contents/MacOS/TidyMeter"
+"$contents/MacOS/TidyMeter" "$@"

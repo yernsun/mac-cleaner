@@ -6,8 +6,8 @@ enum CLI {
         let json = arguments.contains("--json")
         var args = arguments.filter { $0 != "--json" }
         if let index = args.firstIndex(of: "--lang") {
-            guard index + 1 < args.count, let language = Language(rawValue: args[index + 1]) else {
-                fputs(tr("cli.invalidLanguage") + "\n", stderr)
+            guard index + 1 < args.count, let language = Language.argument(args[index + 1]) else {
+                fputs(tr("cli.invalidLanguage", Language.options) + "\n", stderr)
                 return 2
             }
             Localization.language = language
@@ -65,7 +65,7 @@ enum CLI {
                 }
                 return report.total == nil ? 1 : 0
             }
-            print(tr("cli.usage"))
+            print(tr("cli.usage", Language.options))
             return args == ["--help"] ? 0 : 2
         } catch {
             fputs("\(error)\n", stderr)

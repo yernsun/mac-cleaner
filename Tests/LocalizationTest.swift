@@ -6,6 +6,24 @@ import Foundation
         precondition(Language.resolve(["zh-Hans-CN"]) == .simplified)
         precondition(Language.resolve(["zh-Hant-TW"]) == .traditional)
         precondition(Language.resolve(["ja-JP"]) == .japanese)
+        let variants: [(String, Language)] = [
+            ("de-DE", .german), ("fr-CA", .french), ("es-MX", .spanish),
+            ("pt-BR", .portuguese), ("pt-PT", .portuguese)
+        ]
+        for (tag, expected) in variants {
+            precondition(Language.resolve([tag]) == expected, "System locale \(tag)")
+            precondition(Language.argument(tag) == expected, "CLI locale \(tag)")
+            Localization.language = expected
+            let label = expected == .french ? "1,50 Go" : "1,50 GB"
+            precondition(volumeSize(1_500_000_000) == label, "Invalid size for \(tag)")
+        }
+        precondition(Language.argument("pt_BR") == .portuguese)
+        precondition(Language.argument("zh-Hant") == .traditional)
+        precondition(Language.argument("zh-Hant-TW") == .traditional)
+        precondition(Language.argument("es-419") == .spanish)
+        precondition(Language.argument("zh-Latn-CN") == nil)
+        precondition(Language.argument("xx-YY") == nil && Language.argument("de-invalid") == nil)
+        precondition(Language.argument("system") == .system)
         let root = Bundle.main.resourceURL!
         let pattern = try Regex(#"%(?:ld|@|%|.)?"#)
         func formats(_ text: String) -> [String] {
@@ -51,6 +69,29 @@ import Foundation
                 precondition(known.contains(key), "Missing translation for \(key) in \(file)")
             }
         }
+        try checkGuides()
         print("Localization tests passed for \(Language.supported.count) languages")
+    }
+
+    static func checkGuides() throws {
+        let names: [Language: String] = [.english: "README.md", .simplified: "README.zh-CN.md",
+                                         .traditional: "README.zh-TW.md"]
+        func guide(_ language: Language) -> String {
+            names[language] ?? "README.\(language.rawValue).md"
+        }
+        for language in Language.supported {
+            let file = guide(language)
+            let text = try String(contentsOfFile: file, encoding: .utf8)
+            precondition(text.contains("--lang " + Language.options), "Outdated CLI options in \(file)")
+            for other in Language.supported where other != language {
+                precondition(text.contains("](\(guide(other)))"), "\(file) missing link to \(guide(other))")
+            }
+            let suffix = language == .simplified ? "zh" : language.rawValue
+            for feature in ["mac-cleaner", "duplicate-finder"] {
+                let image = "docs/images/tidymeter-\(feature)-\(suffix).png"
+                precondition(text.contains("](\(image))") && FileManager.default.fileExists(atPath: image),
+                             "Missing screenshot for \(file): \(image)")
+            }
+        }
     }
 }

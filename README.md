@@ -1,6 +1,8 @@
 # TidyMeter Mac Cleaner
 
-[简体中文](README.zh-CN.md) · [Download a build](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [Command line](#command-line-and-json) · [FAQ](#faq)
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md)
+
+[Download a build](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [Command line](#command-line-and-json) · [FAQ](#faq)
 
 **TidyMeter is a free, open source Mac cleaner and disk space analyzer for macOS.** It ranks folders and large files by disk usage, checks browser and developer caches, and finds duplicate downloads. Click the magnifying glass beside a result to review it in Finder.
 
@@ -28,7 +30,7 @@ TidyMeter is read-only. It never moves files, deletes them, empties the Trash, o
 | --- | --- |
 | macOS | 13 Ventura or later |
 | Hardware | Apple silicon and Intel Macs in one Universal 2 app |
-| Languages | English, Simplified Chinese, Traditional Chinese and Japanese |
+| Languages | English, Simplified Chinese, Traditional Chinese, Japanese, German, French, Spanish and Portuguese |
 | License | [Apache 2.0](LICENSE) |
 
 ### Download the Mac app
@@ -92,7 +94,7 @@ tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 "$tidymeter" --scan "$HOME/Downloads" --json > downloads.json
 ```
 
-Both commands accept `--json` and `--lang system|en|zh-Hans|zh-Hant|ja`. The GUI follows the system language by default and lets you switch languages for the current session in the globe menu without rescanning. The CLI uses the system language unless you pass `--lang`.
+Both commands accept `--json` and `--lang system|en|zh-Hans|zh-Hant|ja|de|fr|es|pt`. The GUI follows the system language by default and lets you switch languages for the current session in the globe menu without rescanning. The CLI uses the system language unless you pass `--lang`. Regional tags such as `de-AT`, `fr-CA` and `es-MX` select the corresponding language. Both `pt-BR` and `pt-PT` use the same Brazilian Portuguese translation.
 
 - Text output for a folder scan lists up to 25 folders and 25 files. JSON includes every entry that meets the 100 MB display threshold, with sizes in bytes.
 - The Quick Scan JSON keys under `items` are `cache`, `image`, `duplicate`, and `review` in every language.

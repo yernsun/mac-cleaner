@@ -1,0 +1,6 @@
+"CFBundleName" = "TidyMeter";
+"CFBundleDisplayName" = "TidyMeter Mac Cleaner";
+"NSDownloadsFolderUsageDescription" = "TidyMeter sucht im Ordner „Downloads“ nach nicht eingebundenen Images und doppelten Dateien. Es werden keine Dateien gelöscht.";
+"NSDocumentsFolderUsageDescription" = "TidyMeter ermittelt den Speicherbedarf im Ordner „Dokumente“ und in ausgewählten Projektordnern.";
+"NSDesktopFolderUsageDescription" = "TidyMeter ermittelt den Speicherbedarf auf deinem Schreibtisch, wenn du ihn in einen Scan einbeziehst.";
+"NSRemovableVolumesUsageDescription" = "TidyMeter ermittelt den Speicherbedarf ausgewählter Ordner auf externen Laufwerken.";
