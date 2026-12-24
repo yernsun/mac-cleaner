@@ -1,14 +1,14 @@
-# MacSpace 空间清单 · 免费开源的 Mac 清理与磁盘空间分析工具
+# TidyMeter · Mac 清理助手
 
 [English](README.md) · **简体中文** · [下载构建产物](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml)
 
-**MacSpace（空间清单）是一款免费开源的 Mac 磁盘空间分析工具，能帮你找出最占空间的文件和文件夹。** 打开应用即可检查常见缓存、未挂载的 DMG 和下载目录中的重复文件。也可以单独扫描项目目录，按占用从大到小查看文件，再到 Finder 核对。
+**TidyMeter Mac Cleaner 是一款免费开源的 Mac 磁盘空间分析工具，能帮你找出最占空间的文件和文件夹。** 打开应用即可检查常见缓存、未挂载的 DMG 和下载目录中的重复文件。也可以单独扫描项目目录，按占用从大到小查看文件，再到 Finder 核对。
 
 **源码公开可审查 · 无广告 · 无遥测 · 无常驻后台**
 
-扫描在本机完成，无需注册。MacSpace 以只读方式检查文件，不会删除或移动文件、清空废纸篓或上传结果。你可以[审查源码](Sources)、[查看构建流程](.github/workflows/build.yml)，也可以自行编译。
+扫描在本机完成，无需注册。TidyMeter 以只读方式检查文件，不会删除或移动文件、清空废纸篓或上传结果。你可以[审查源码](Sources)、[查看构建流程](.github/workflows/build.yml)，也可以自行编译。
 
-![MacSpace 简体中文界面，按磁盘占用列出检查结果，并显示磁盘空闲容量和优先检查分类](docs/images/macspace-zh.png)
+![TidyMeter 简体中文界面，按磁盘占用列出检查结果，并显示磁盘空闲容量和优先检查分类](docs/images/tidymeter-mac-cleaner-zh.png)
 
 *图中使用演示数据。*
 
@@ -28,9 +28,9 @@
 
 ### 从 GitHub Actions 下载
 
-1. 打开 [macOS 构建记录](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml)，选择一次成功的构建。
-2. 在 **Artifacts** 中下载 `MacSpace-universal.zip`。若 GitHub 提示登录，请先登录。
-3. 解压得到 `MacSpace.app`，将它拖入“应用程序”文件夹。
+1. 打开 [macOS 构建记录](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml)，选择 main 分支上使用新名称的成功构建。
+2. 在 **Artifacts** 中下载 `TidyMeter-Mac-Cleaner-universal.zip`。若 GitHub 提示登录，请先登录。
+3. 解压得到 `TidyMeter Mac Cleaner.app`，将它拖入“应用程序”文件夹。
 
 构建产物使用临时签名（ad hoc），未经 Apple 公证。macOS 可能会阻止首次打开。你也可以在本机从源码构建。
 
@@ -42,8 +42,8 @@
 git clone https://github.com/yernsun/mac-cleaner.git
 cd mac-cleaner
 ./build.sh
-./test.sh dist/MacSpace.app
-open dist/MacSpace.app
+./test.sh "dist/TidyMeter Mac Cleaner.app"
+open "dist/TidyMeter Mac Cleaner.app"
 ```
 
 ## 怎样定位 Mac 上的大文件和重复文件？
@@ -62,23 +62,23 @@ open dist/MacSpace.app
 
 按 ⌘R 运行快速检查，打开“重复副本”。程序先找出大小相同的文件，再比较 SHA-256。每组会留出一份建议保留的文件，点蓝色链接就能在 Finder 中定位。筛选之后，“在 Finder 中选中”只会选中当前列表显示的额外副本。
 
-![MacSpace 深色模式下的重复文件查找器，展示虚构的重复下载、建议保留的原件和文件大小](docs/images/duplicates-zh.png)
+![TidyMeter 深色模式下的重复文件查找器，展示虚构的重复下载、建议保留的原件和文件大小](docs/images/tidymeter-duplicate-finder-zh.png)
 
 ## 命令行与 JSON
 
 图形应用内置命令行工具。以下示例从源码仓库根目录运行。
 
 ```bash
-macspace="./dist/MacSpace.app/Contents/MacOS/MacSpace"
+tidymeter="./dist/TidyMeter Mac Cleaner.app/Contents/MacOS/TidyMeter"
 
 # 用简体中文查看快速检查结果
-"$macspace" --quick --lang zh-Hans
+"$tidymeter" --quick --lang zh-Hans
 
 # 列出文稿目录中占用最大的文件夹和文件
-"$macspace" --scan "$HOME/Documents"
+"$tidymeter" --scan "$HOME/Documents"
 
 # 将下载目录的大小分析保存为 JSON
-"$macspace" --scan "$HOME/Downloads" --json > downloads.json
+"$tidymeter" --scan "$HOME/Downloads" --json > downloads.json
 ```
 
 两种扫描均支持 `--lang system|en|zh-Hans|zh-Hant|ja` 和 `--json`。快速检查的 JSON 在 `items` 下使用固定分组键 `cache`、`image`、`duplicate`、`review`，切换语言不会改变键名。
@@ -87,19 +87,19 @@ macspace="./dist/MacSpace.app/Contents/MacOS/MacSpace"
 
 ## 常见问题
 
-### MacSpace 是免费的 Mac 清理工具吗？
+### TidyMeter 是免费的 Mac 清理工具吗？
 
-是。应用无需注册或订阅，源码按 Apache 2.0 许可证开放。MacSpace 帮你定位文件和评估占用，删除操作由你在 Finder 或对应应用中完成。
+是。应用无需注册或订阅，源码按 Apache 2.0 许可证开放。TidyMeter 帮你定位文件和评估占用，删除操作由你在 Finder 或对应应用中完成。
 
 ### 怎样核查是否有后门或隐蔽的网络活动？
 
-可查看对应提交的[运行时代码](Sources)和[构建流程](.github/workflows/build.yml)。当前应用没有内置网络客户端，也没有下载和执行远程代码的机制。下载后运行 `shasum -a 256 MacSpace-universal.zip`，与对应 Actions 构建摘要中的校验值比对，即可确认压缩包与该次构建一致。也可以直接从审查过的源码编译。
+可查看对应提交的[运行时代码](Sources)和[构建流程](.github/workflows/build.yml)。当前应用没有内置网络客户端，也没有下载和执行远程代码的机制。下载后运行 `shasum -a 256 TidyMeter-Mac-Cleaner-universal.zip`，与对应 Actions 构建摘要中的校验值比对，即可确认压缩包与该次构建一致。也可以直接从审查过的源码编译。
 
 ### 卸载后会留下什么？
 
-退出后将 `MacSpace.app` 移到废纸篓即可。没有需要另行卸载的后台服务或扫描数据库。下载的 ZIP 及自行保存的报告可以单独处理。macOS 仍可能保留常规窗口状态、权限或诊断记录。
+退出后将 `TidyMeter Mac Cleaner.app` 移到废纸篓即可。没有需要另行卸载的后台服务或扫描数据库。下载的 ZIP 及自行保存的报告可以单独处理。macOS 仍可能保留常规窗口状态、权限或诊断记录。
 
-### MacSpace 会查找全盘重复文件吗？
+### TidyMeter 会查找全盘重复文件吗？
 
 重复检查仅限“快速检查”中的“下载”顶层。工具只对大小相同、至少 1 MB 的本地普通文件比对 SHA-256，跳过 DMG、硬链接和云端占位文件。用 `--scan` 选择目录会统计大小，不会查重。
 

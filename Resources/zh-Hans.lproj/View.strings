@@ -7,7 +7,8 @@
 "view.quick.help" = "快速检查包括常用缓存、下载的磁盘镜像和重复副本。";
 "view.alert.missing" = "无法定位";
 "view.alert.ok" = "好";
-"view.name" = "空间清单";
+"view.name" = "TidyMeter · Mac 清理助手";
+"view.subtitle" = "Mac 清理助手";
 "view.section.priority" = "优先检查";
 "view.section.others" = "其他数据";
 "view.section.folders" = "目录分析";

@@ -1,4 +1,4 @@
-name: Build MacSpace
+name: Build TidyMeter Mac Cleaner
 
 on:
   push:
@@ -21,17 +21,17 @@ jobs:
         run: ./build.sh
       - name: Verify archive and run tests against the extracted app
         run: |
-          ditto -x -k dist/MacSpace-universal.zip "$RUNNER_TEMP/extracted"
-          app="$RUNNER_TEMP/extracted/MacSpace.app"
+          ditto -x -k dist/TidyMeter-Mac-Cleaner-universal.zip "$RUNNER_TEMP/extracted"
+          app="$RUNNER_TEMP/extracted/TidyMeter Mac Cleaner.app"
           codesign --verify --strict --all-architectures "$app"
           ./test.sh "$app"
       - name: Record archive checksum
         run: |
-          echo '### MacSpace Universal 2 · SHA-256' >> "$GITHUB_STEP_SUMMARY"
-          shasum -a 256 dist/MacSpace-universal.zip | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Upload MacSpace
+          echo '### TidyMeter Mac Cleaner Universal 2 · SHA-256' >> "$GITHUB_STEP_SUMMARY"
+          shasum -a 256 dist/TidyMeter-Mac-Cleaner-universal.zip | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload TidyMeter Mac Cleaner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: dist/MacSpace-universal.zip
+          path: dist/TidyMeter-Mac-Cleaner-universal.zip
           archive: false
           if-no-files-found: error

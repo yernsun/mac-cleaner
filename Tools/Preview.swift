@@ -109,8 +109,8 @@ enum Preview {
         NSApp.setActivationPolicy(.prohibited)
         NSApp.applicationIconImage = NSImage(contentsOfFile: "Resources/AppIcon.icns")
         for (language, suffix) in [(Language.english, "en"), (.simplified, "zh")] {
-            try render(language: language, group: .cache, file: "docs/images/macspace-\(suffix).png")
-            try render(language: language, group: .duplicate, file: "docs/images/duplicates-\(suffix).png")
+            try render(language: language, group: .cache, file: "docs/images/tidymeter-mac-cleaner-\(suffix).png")
+            try render(language: language, group: .duplicate, file: "docs/images/tidymeter-duplicate-finder-\(suffix).png")
         }
     }
 }

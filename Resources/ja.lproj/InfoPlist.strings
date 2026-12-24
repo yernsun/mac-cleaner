@@ -1,5 +1,5 @@
-"CFBundleName" = "MacSpace";
-"CFBundleDisplayName" = "MacSpace";
+"CFBundleName" = "TidyMeter";
+"CFBundleDisplayName" = "TidyMeter Mac クリーナー";
 "NSDownloadsFolderUsageDescription" = "「ダウンロード」で未マウントのディスクイメージと重複ファイルを確認します。ファイルは削除しません。";
 "NSDocumentsFolderUsageDescription" = "選択した書類やプロジェクトのディスク使用量を調べます。";
 "NSDesktopFolderUsageDescription" = "スキャン対象に含めたデスクトップの使用量を調べます。";

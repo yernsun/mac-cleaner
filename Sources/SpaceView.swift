@@ -41,7 +41,10 @@ struct SpaceView: View {
             HStack(spacing: 10) {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable().frame(width: 39, height: 39)
-                Text(tr("view.name")).font(.title2.weight(.semibold))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: "TidyMeter").font(.title2.weight(.semibold))
+                    Text(tr("view.subtitle")).font(.callout).foregroundStyle(.secondary)
+                }.accessibilityElement(children: .ignore).accessibilityLabel(tr("view.name"))
             }.padding(.top, 24).padding(.bottom, 16)
             VStack(alignment: .leading, spacing: 0) { disk }.padding(.horizontal, 7).padding(.bottom, 15)
             Divider()

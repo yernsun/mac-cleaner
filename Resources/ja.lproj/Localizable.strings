@@ -34,4 +34,4 @@
 "cli.unreadable" = "読み取り不可";
 "cli.folders" = "容量の大きいフォルダ（親フォルダは子フォルダを含みます）";
 "cli.files" = "容量の大きいファイル（100 MB 以上）";
-"cli.usage" = "使い方  MacSpace（--quick または --scan フォルダ）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "使い方  TidyMeter（--quick または --scan フォルダ）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";

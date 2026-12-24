@@ -34,4 +34,4 @@
 "cli.unreadable" = "無法讀取";
 "cli.folders" = "用量最大的資料夾（上層已包含子資料夾，請勿重複加總）";
 "cli.files" = "用量最大的檔案（≥ 100 MB）";
-"cli.usage" = "用法  MacSpace（--quick 或 --scan 資料夾）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "用法  TidyMeter（--quick 或 --scan 資料夾）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";

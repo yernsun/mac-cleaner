@@ -1,7 +1,7 @@
 import SwiftUI
 import AppKit
 
-struct MacSpaceApp: App {
+struct TidyMeterApp: App {
     @StateObject private var model = ScanModel()
 
     var body: some Scene {

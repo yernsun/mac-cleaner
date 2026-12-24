@@ -9,7 +9,7 @@
 "detail.review" = "These items may contain personal data, models, or pending updates. Check your backups first. Their sizes are excluded from Priority Review.";
 "detail.folders" = "Folders and files at this level using at least 100 MB. Click a folder to explore its contents.";
 "detail.files" = "Files using at least 100 MB on disk in the scanned folder. Check their purpose and backups before taking action.";
-"detail.notes" = "Scans run on your Mac. MacSpace never moves or deletes files or uploads results.";
+"detail.notes" = "Scans run on your Mac. TidyMeter never moves or deletes files or uploads results.";
 "status.ready" = "Ready to scan";
 "status.folders" = "Measuring folders…";
 "status.quick" = "Running Quick Scan…";
@@ -34,4 +34,4 @@
 "cli.unreadable" = "Unavailable";
 "cli.folders" = "Largest folders (parent totals include subfolders)";
 "cli.files" = "Largest files (≥ 100 MB)";
-"cli.usage" = "Usage  MacSpace (--quick or --scan FOLDER) [--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "Usage  TidyMeter (--quick or --scan FOLDER) [--json] [--lang system/en/zh-Hans/zh-Hant/ja]";

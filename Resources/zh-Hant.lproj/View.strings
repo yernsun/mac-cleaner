@@ -7,7 +7,8 @@
 "view.quick.help" = "快速檢查會尋找常用快取、下載的磁碟映像檔和重複檔案。";
 "view.alert.missing" = "找不到項目";
 "view.alert.ok" = "好";
-"view.name" = "空間清單";
+"view.name" = "TidyMeter · Mac 清理助手";
+"view.subtitle" = "Mac 清理助手";
 "view.section.priority" = "優先檢查";
 "view.section.others" = "其他資料";
 "view.section.folders" = "檔案夾分析";

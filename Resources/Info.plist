@@ -5,11 +5,11 @@
 	<key>CFBundleIdentifier</key>
 	<string>io.github.yernsun.mac-cleaner</string>
 	<key>CFBundleDisplayName</key>
-	<string>MacSpace</string>
+	<string>TidyMeter Mac Cleaner</string>
 	<key>CFBundleName</key>
-	<string>MacSpace</string>
+	<string>TidyMeter</string>
 	<key>CFBundleExecutable</key>
-	<string>MacSpace</string>
+	<string>TidyMeter</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleIconFile</key>

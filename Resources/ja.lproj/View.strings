@@ -7,7 +7,8 @@
 "view.quick.help" = "クイックスキャンでは、よく使うキャッシュ、ダウンロードしたディスクイメージ、重複ファイルを確認します。";
 "view.alert.missing" = "項目が見つかりません";
 "view.alert.ok" = "OK";
-"view.name" = "MacSpace";
+"view.name" = "TidyMeter Mac クリーナー";
+"view.subtitle" = "Mac クリーナー";
 "view.section.priority" = "優先的に確認";
 "view.section.others" = "その他のデータ";
 "view.section.folders" = "フォルダ分析";

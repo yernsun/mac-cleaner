@@ -34,4 +34,4 @@
 "cli.unreadable" = "无法读取";
 "cli.folders" = "占用最大的目录（父目录包含子目录，不能累加）";
 "cli.files" = "占用最大的文件（≥ 100 MB）";
-"cli.usage" = "用法  MacSpace（--quick 或 --scan 目录）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";
+"cli.usage" = "用法  TidyMeter（--quick 或 --scan 目录）[--json] [--lang system/en/zh-Hans/zh-Hant/ja]";

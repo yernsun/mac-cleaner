@@ -1,5 +1,5 @@
-"CFBundleName" = "空间清单";
-"CFBundleDisplayName" = "空间清单";
+"CFBundleName" = "TidyMeter";
+"CFBundleDisplayName" = "TidyMeter · Mac 清理助手";
 "NSDownloadsFolderUsageDescription" = "检查下载目录中的未挂载磁盘镜像和重复文件。只读取数据，不会删除。";
 "NSDocumentsFolderUsageDescription" = "按你的选择统计文稿和项目文件占用的磁盘空间。";
 "NSDesktopFolderUsageDescription" = "按你的选择统计桌面文件占用的磁盘空间。";

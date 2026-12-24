@@ -7,7 +7,8 @@
 "view.quick.help" = "Quick Scan checks common caches, downloaded disk images, and duplicate files.";
 "view.alert.missing" = "Can’t Locate Item";
 "view.alert.ok" = "OK";
-"view.name" = "MacSpace";
+"view.name" = "TidyMeter Mac Cleaner";
+"view.subtitle" = "Mac Cleaner";
 "view.section.priority" = "Priority Review";
 "view.section.others" = "Other Data";
 "view.section.folders" = "Folder Analysis";

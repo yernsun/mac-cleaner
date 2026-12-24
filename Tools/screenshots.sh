@@ -8,7 +8,7 @@ mkdir -p "$contents/MacOS" "$contents/Resources" docs/images
 cp Resources/Info.plist "$contents/"
 cp -R Resources/*.lproj Resources/AppIcon.icns "$contents/Resources/"
 xcrun swiftc -swift-version 5 -target "$(uname -m)-apple-macosx13.0" -sdk "$(xcrun --show-sdk-path)" \
-    -module-cache-path "${TMPDIR:-/tmp}/MacSpace-modules-$UID" \
+    -module-cache-path "$work/modules" \
     Sources/{App,Audit,CLI,Downloads,LanguagePicker,Localization,SpaceView,TreeWalk}.swift \
-    Tools/Preview.swift -o "$contents/MacOS/MacSpace"
-"$contents/MacOS/MacSpace"
+    Tools/Preview.swift -o "$contents/MacOS/TidyMeter"
+"$contents/MacOS/TidyMeter"
