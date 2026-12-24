@@ -1,0 +1,133 @@
+# MacSpace · Free, open source Mac cleaner and disk space analyzer
+
+[简体中文](README.zh-CN.md) · [Download a build](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) · [Command line](#command-line-and-json) · [FAQ](#faq)
+
+**MacSpace helps you find what’s taking up space on your Mac.** It ranks folders and large files by disk usage, checks browser and developer caches, and finds duplicate downloads. Click a result to review it in Finder.
+
+**Open source · No ads · No telemetry · No background service**
+
+MacSpace is read-only. It never moves files, deletes them, empties the Trash, or uploads results. Scans run locally and need no account. You can [inspect the source](Sources), [review the build](.github/workflows/build.yml), or compile the app yourself.
+
+![MacSpace disk space analyzer for macOS showing Chrome, npm, VS Code, Homebrew and pip caches ranked by size](docs/images/macspace-en.png)
+
+*The screenshots use fictional data. The sizes shown are examples, not predicted savings.*
+
+## What runs on your Mac?
+
+| Feature | What you can verify |
+| --- | --- |
+| Open code | The [build script](build.sh) compiles the Swift files in [Sources](Sources) with the macOS SDK. It installs no third-party packages or advertising SDKs. |
+| Local file analysis | The [folder scanner](Sources/TreeWalk.swift) reads filesystem metadata. The [Downloads check](Sources/Downloads.swift) reads matching-size candidate files to compare hashes and calls `/usr/bin/hdiutil info -plist` to identify mounted images. |
+| No tracking | The app includes no analytics, ads, account system, remote command listener, or self-updater. You can inspect the [app entry point](Sources/main.swift) and [Finder actions](Sources/App.swift). |
+| No persistent scan history | Scan results and the toolbar language choice live in memory. The [CLI](Sources/CLI.swift) prints to standard output. Saving a report is optional. |
+| No resident components | The app installs no login item, privileged helper, launch agent, or background daemon. Quit it with ⌘Q to end the session. |
+
+## Install MacSpace
+
+| Requirement | Details |
+| --- | --- |
+| macOS | 13 Ventura or later |
+| Hardware | Apple silicon and Intel Macs in one Universal 2 app |
+| Languages | English, Simplified Chinese, Traditional Chinese and Japanese |
+| License | [Apache 2.0](LICENSE) |
+
+### Download the Mac app
+
+1. Open [Build MacSpace](https://github.com/yernsun/mac-cleaner/actions/workflows/build.yml) and choose a successful run on `main`.
+2. Under **Artifacts**, download `MacSpace-universal.zip`. GitHub may ask you to sign in for the download.
+3. Unzip the archive and move `MacSpace.app` to Applications.
+
+The build uses an ad hoc signature and has not been notarized by Apple. macOS may block a downloaded copy. You can also build the app locally from source.
+
+### Build from source
+
+On a Mac with Xcode and its Swift compiler installed, run
+
+```bash
+git clone https://github.com/yernsun/mac-cleaner.git
+cd mac-cleaner
+./build.sh
+./test.sh dist/MacSpace.app
+open dist/MacSpace.app
+```
+
+The [GitHub Actions workflow](.github/workflows/build.yml) builds both architectures on pushes, pull requests to `main`, and manual runs. It extracts the ZIP, checks the app signature and runs the tests before uploading the archive.
+
+## How to free up disk space on a Mac
+
+Start with **Quick Scan** (⌘R). It checks known cache and app data locations and the top level of Downloads. Choose **Scan Home** for a broader view or **Choose Folder** (⌘O) to inspect one project.
+
+| What you want to find | Where to look | What to check |
+| --- | --- | --- |
+| Browser and developer caches | **Caches** | Review Chrome, npm, pip, uv, Homebrew and Xcode caches. Prefer the app’s own cleanup tools and keep packages needed offline. |
+| Old installer files | **Unmounted DMGs** | Check that installation is complete and that the disk image contains no unique files. |
+| Duplicate downloads | **Duplicates** | Follow the suggested original link before selecting extra copies in Finder. |
+| Large files and folders | **Folders** and **Large Files** | Drill into a folder or see files using at least 100 MB across the scanned tree. |
+| Docker disks, local AI models and backups | **Review carefully** | Check dependencies and recovery options. These items are excluded from the priority total. |
+
+For example, if a project grows after a build, choose the project folder, open its largest subfolder, then select the magnifying glass to reveal an item in Finder. After you archive or remove files yourself, click **Rescan** to measure the change.
+
+## How does the duplicate file finder work?
+
+Quick Scan groups same-size local files of at least 1 MB in the top level of Downloads, then compares their SHA-256 hashes. It suggests one copy to keep and lists the others. **Select in Finder** selects only the displayed extra copies. Review their names and uses before deciding what to remove.
+
+![MacSpace duplicate file finder in dark mode showing sample extra downloads, suggested originals and file sizes](docs/images/duplicates-en.png)
+
+Duplicate detection skips disk images with a `.dmg` extension, hard-linked files and cloud placeholders. A folder scan reports sizes only. It does not perform a disk-wide duplicate search.
+
+## Command line and JSON
+
+The CLI is part of the app. These examples use a local build from the repository root.
+
+```bash
+macspace="./dist/MacSpace.app/Contents/MacOS/MacSpace"
+
+# Review caches, unmounted disk images and duplicate downloads.
+"$macspace" --quick --lang en
+
+# List the largest folders and files in Documents.
+"$macspace" --scan "$HOME/Documents"
+
+# Save a machine-readable folder report.
+"$macspace" --scan "$HOME/Downloads" --json > downloads.json
+```
+
+Both commands accept `--json` and `--lang system|en|zh-Hans|zh-Hant|ja`. The GUI follows the system language by default and lets you switch languages for the current session in the globe menu without rescanning. The CLI uses the system language unless you pass `--lang`.
+
+- Text output for a folder scan lists up to 25 folders and 25 files. JSON includes every entry that meets the 100 MB display threshold, with sizes in bytes.
+- The Quick Scan JSON keys under `items` are `cache`, `image`, `duplicate`, and `review` in every language.
+- JSON reports can include full paths and filenames. Review them before sharing.
+
+## FAQ
+
+### Is this Mac cleaner free?
+
+Yes. MacSpace is a free Mac cleaner for reviewing disk usage and planning manual cleanup. The source code is available under the Apache 2.0 license. The app has no paid tier or in-app purchases.
+
+### How can I check for a backdoor or hidden network activity?
+
+Review the [runtime code](Sources) and [workflow](.github/workflows/build.yml) at the commit you plan to use. The app has no built-in network client or remote code download mechanism. For a downloaded build, run `shasum -a 256 MacSpace-universal.zip` and compare the result with the checksum in the corresponding Actions run summary. This checks the archive against that build. You can also build directly from the reviewed source.
+
+### How do I uninstall MacSpace?
+
+Quit MacSpace and move `MacSpace.app` to the Trash. There is no helper service to uninstall or scan database to remove. Delete any ZIP or reports you saved separately if you no longer need them. macOS may retain standard window, permission, or diagnostic records.
+
+### Does MacSpace automatically delete junk files?
+
+No. MacSpace shows what is using space and opens the relevant items in Finder. Clearing a browser cache, removing an installer or emptying the Trash is always your decision.
+
+### Why does a folder total exceed the visible file sizes?
+
+The total includes items smaller than 100 MB. Each parent folder also includes its children, so adding totals across levels counts the same space more than once. A folder scan measures allocated disk blocks, stays on one volume, skips symbolic link targets and counts hard-linked files once per traversal.
+
+### Why did free space change by less than the size of the files I removed?
+
+Files in the Trash, APFS shared blocks and local snapshots can still occupy space. The macOS estimate for available space already includes free space. See Apple’s guides to [disk capacity](https://support.apple.com/guide/disk-utility/dskutl1005/mac) and [Time Machine local snapshots](https://support.apple.com/en-us/102154).
+
+### Why are some folders only partially readable?
+
+macOS permissions, offline folders and items that change during a scan can limit the results. Open **Scan Details** for skipped paths. Terminal and the GUI may have different access permissions. **Check Trash** covers the current user’s home Trash only.
+
+## Development
+
+MacSpace is written in Swift and SwiftUI. Translations and localized permission prompts live in [Resources](Resources). The tests check matching translation keys, format placeholders, localized CLI output and filesystem accounting. To regenerate the screenshots on macOS, run `./Tools/screenshots.sh`. The renderer uses [sample data](Tools/Preview.swift) and the app’s own SwiftUI views.

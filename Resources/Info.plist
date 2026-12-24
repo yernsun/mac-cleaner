@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.yernsun.mac-cleaner</string>
+	<key>CFBundleDisplayName</key>
+	<string>MacSpace</string>
+	<key>CFBundleName</key>
+	<string>MacSpace</string>
+	<key>CFBundleExecutable</key>
+	<string>MacSpace</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon.icns</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Check Downloads for unmounted disk images and duplicate files. No files are deleted.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Measure disk usage in the Documents and project folders you choose.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Measure disk usage on your desktop when you include it in a scan.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Measure disk usage in folders you choose on external drives.</string>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+"CFBundleName" = "MacSpace";
+"CFBundleDisplayName" = "MacSpace";
+"NSDownloadsFolderUsageDescription" = "Check Downloads for unmounted disk images and duplicate files. No files are deleted.";
+"NSDocumentsFolderUsageDescription" = "Measure disk usage in the Documents and project folders you choose.";
+"NSDesktopFolderUsageDescription" = "Measure disk usage on your desktop when you include it in a scan.";
+"NSRemovableVolumesUsageDescription" = "Measure disk usage in folders you choose on external drives.";

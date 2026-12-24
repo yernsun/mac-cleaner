@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+dist/
+*.app/
+*.dSYM/
+*.xcuserstate
+xcuserdata/
+*.log
+*.zip
+# Local audit reports may contain private paths.
+/本次分析.md
+/*.json
+/*.csv
+/*.tsv
